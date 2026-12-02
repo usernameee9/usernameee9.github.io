@@ -31,7 +31,7 @@ addLayer("s", {
 buyables: {
     11: {
         title: "Basic Buyable",
-        cost(x) { return new Decimal(100).mul(x+1) },
+        cost(x) { return new Decimal(100).mul(1+x) },
         display() { return "Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Basic Buyable" + "<br>Bought: " + getBuyableAmount(this.layer, this.id) + "<br>Effect: Boost Shades gain by x" + format(buyableEffect(this.layer, this.id)) },
         canAfford() { return player[this.layer].points.gte(this.cost()) },
         buy() {
@@ -168,31 +168,4 @@ addLayer("a", {
     effectDescription(){
         return "multiplying point gain by " + format(tmp[this.layer].effect)
 },
-    midsection: ["grid", "blank"],
-    grid: {
-        maxRows: 3,
-        rows: 2,
-        cols: 2,
-        getStartData(id) {
-            return id
-        },
-        getUnlocked(id) { // Default
-            return true
-        },
-        getCanClick(data, id) {
-            return player.points.eq(10)
-        },
-        getStyle(data, id) {
-            return {'background-color': '#'+ (data*1234%999999)}
-        },
-        onClick(data, id) { // Don't forget onHold
-            player[this.layer].grid[id]++
-        },
-        getTitle(data, id) {
-            return "Gridable #" + id
-        },
-        getDisplay(data, id) {
-            return data
-        },
-    },
 })
