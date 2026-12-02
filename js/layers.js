@@ -157,7 +157,7 @@ addLayer("a", {
         },
         13: {
             name: "Wow this took a while",
-            done() {return player.d.points.gte(1)},
+            done() {return player.d.points.gte(2)},
             tooltip: "Get 2 darkness.", // Showed when the achievement is completed
             onComplete() {player.a.points = player.a.points.add(2)}
         },
