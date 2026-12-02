@@ -85,6 +85,12 @@ buyables: {
     cost: new Decimal(50),
     unlocked(){return hasUpgrade('s',14)}
         },
+                               21: {
+    title: "Something More",
+    description: "Quintuples shade gain.",
+    cost: new Decimal(1000),
+    unlocked(){return hasUpgrade('d',13)}
+        },
 },
 }
 ),
@@ -125,7 +131,12 @@ addLayer("d", {
     title: "Deeper down",
     description: "Doubles your shadows gain.",
     cost: new Decimal(3),
+    },    13: {
+    title: "More Upgrades",
+    description: "Unlocks more shadow upgrades.",
+    cost: new Decimal(10),
     },
+
     },
 branches: ['s']
 },
