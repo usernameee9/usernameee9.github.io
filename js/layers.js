@@ -22,6 +22,7 @@ addLayer("s", {
     gainExp() { // Calculate the exponent on main currency from bonuses
         return new Decimal(1)
     },
+    passiveGeneration(){hasMilestone('d',0)},
     infoboxes: {
     lore: {
         title: "Reasoning",
@@ -100,7 +101,7 @@ addLayer("d", {
         points: new Decimal(0),             // "points" is the internal name for the main resource of the layer.
     }},
     layerShown(){return false},
-    color: "#000844",                       // The color for this layer, which affects many elements.
+    color: "#5225D9",                       // The color for this layer, which affects many elements.
     resource: "darkness",            // The name of this layer's main prestige resource.
     row: 1,                                 // The row this layer is on (0 is the first row).
     baseResource: "shadows",                 // The name of the resource your prestige gain is based on.
@@ -132,11 +133,24 @@ addLayer("d", {
     description: "Doubles your shadows gain.",
     cost: new Decimal(3),
     },    13: {
-    title: "More Upgrades",
-    description: "Unlocks more shadow upgrades.",
+    title: "Another Upgrade",
+    description: "Unlocks another shadow upgrade.",
     cost: new Decimal(10),
     },
-
+    14: {
+        title: "More Progressive",
+        description: "Unlocks milestones.",
+        cost: new Decimal(100)
+    },
+milestones: {
+    0: {
+        unlocked(){return hasUpgrade('d',14)},
+        requirementDescription: "200 Darkness",
+        effectDescription: "Gain 100% of shadows per second",
+        done() { return player.d.points.gte(200) }
+    },
+    etc
+},
     },
 branches: ['s']
 },
