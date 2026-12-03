@@ -31,7 +31,7 @@ addLayer("s", {
 buyables: {
     11: {
         title: "Basic Buyable",
-        cost(x) { return new Decimal(100).mul(x)+100 },
+        cost(x) { return new Decimal(100).add(x) },
         display() { return "Cost: " + format(tmp[this.layer].buyables[this.id].cost) + " Basic Buyable" + "<br>Bought: " + getBuyableAmount(this.layer, this.id) + "<br>Effect: Boost Shades gain by x" + format(buyableEffect(this.layer, this.id)) },
         canAfford() { return player[this.layer].points.gte(this.cost()) },
         buy() {
