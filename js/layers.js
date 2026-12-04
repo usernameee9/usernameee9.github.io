@@ -153,7 +153,7 @@ milestones: {
     0: {
         requirementDescription: "200 Darkness",
         effectDescription: "Gain 10% of shadows per second",
-        done() {return player.d.points.gte(200)}
+        done() {return player[this.layer].points.gte(200)}
     }, 
 },
     },
