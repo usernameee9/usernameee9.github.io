@@ -136,21 +136,24 @@ addLayer("d", {
     title: "Deeper down",
     description: "Doubles your shadows gain.",
     cost: new Decimal(3),
+    unlocked(){return hasUpgrade('d',11)},
     },    13: {
     title: "Another Upgrade",
     description: "Unlocks another shadow upgrade.",
     cost: new Decimal(10),
+    unlocked(){return hasUpgrade('d',12)},
     },
     14: {
         title: "More Progressive",
         description: "Unlocks milestones.",
-        cost: new Decimal(100)
+        cost: new Decimal(100),
+        unlocked(){return hasUpgrade('d',13)},
     },
 milestones: {
     0: {
         unlocked(){return hasUpgrade('d',14)},
         requirementDescription: "200 Darkness",
-        effectDescription: "Gain 100% of shadows per second",
+        effectDescription: "Gain 10% of shadows per second",
         requirement() { return player.d.points.gte(200) }
     }, 
 },
