@@ -151,9 +151,8 @@ milestones: {
         unlocked(){return hasUpgrade('d',14)},
         requirementDescription: "200 Darkness",
         effectDescription: "Gain 100% of shadows per second",
-        done() { return player.d.points.gte(200) }
-    },
-    etc
+        requirement() { return player.d.points.gte(200) }
+    }, 
 },
     },
 branches: ['s']
