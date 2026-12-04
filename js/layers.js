@@ -22,7 +22,11 @@ addLayer("s", {
     gainExp() { // Calculate the exponent on main currency from bonuses
         return new Decimal(1)
     },
-    passiveGeneration(){return (hasMilestone('d', 0)), new Decimal(1)},
+        passiveGeneration() {
+        let passive = new Decimal(0)
+        if(hasMilestone('d', 0)) passive = passive.add(1)
+        return passive
+    },
     infoboxes: {
     lore: {
         title: "Reasoning",
