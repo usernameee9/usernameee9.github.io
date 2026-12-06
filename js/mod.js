@@ -47,7 +47,7 @@ function getPointGen() {
 	if (hasUpgrade('s', 14)) gain = gain.times(3)
 	if (getBuyableAmount('s', 11).gte(1)) gain = gain.times(buyableEffect('s', 11))
 	if (hasUpgrade('d', 11)) gain = gain.times(2)
-	if (hasUpgrade('s', 21)) gain = gain.times(5)
+	if (hasUpgrade('s', 21)) gain = gain.times(3)
 	gain = gain.times(tmp.a.effect)
 	return gain
 }

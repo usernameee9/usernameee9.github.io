@@ -24,7 +24,7 @@ addLayer("s", {
     },
         passiveGeneration() {
         let passive = new Decimal(0)
-        if(hasMilestone('d', 0)) passive = passive.add(1)
+        if(hasMilestone('d', 0)) passive = passive.add(0.1)
         return passive
     },
     infoboxes: {
@@ -92,9 +92,9 @@ buyables: {
         },
                                21: {
     title: "Something More",
-    description: "Quintuples shade gain.",
+    description: "Triples shades gain.",
     cost: new Decimal(1000),
-    unlocked(){return hasUpgrade('d',13)}
+    unlocked(){return hasUpgrade('d',13, 's', 15)}
         },
 },
 }
