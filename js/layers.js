@@ -149,13 +149,12 @@ addLayer("d", {
         cost: new Decimal(100),
         unlocked(){return hasUpgrade('d',13)},
     },
-milestones: {
-    0: {
-        requirementDescription: "200 Darkness",
-        effectDescription: "Gain 10% of shadows per second",
-        done() {return player[this.layer].points.gte(200)}
-    }, 
-},
+milestones: { 0: { 
+    requirementDescription: "200 darkness", 
+    effectDescription: "Gain 10% of shadows per second", 
+    done() { return player[this.layer].points.gte(200) } 
+    } 
+} 
     },
 branches: ['s']
 },
