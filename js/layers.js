@@ -63,7 +63,7 @@ buyables: {
     cost: new Decimal(3),
     unlocked(){return hasUpgrade('s',11)},
          effect() {
-           let eff = player[this.layer].points.add(1).pow(0.5)
+           let eff = player.points.add(1).pow(0.5)
             eff = softcap(eff, new Decimal(250), 0.5) 
             eff = eff.min(new Decimal(100000))       
             return eff
@@ -77,7 +77,7 @@ buyables: {
     cost: new Decimal(10),
     unlocked(){return hasUpgrade('s',12)},
          effect() {
-            let eff = player.points.add(4).pow(0.5)
+            let eff = player[this.layer].points.add(4).pow(0.5)
             eff = eff.min(new Decimal(100000))
             return eff
    
