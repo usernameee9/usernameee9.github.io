@@ -63,7 +63,10 @@ buyables: {
     cost: new Decimal(3),
     unlocked(){return hasUpgrade('s',11)},
          effect() {
-        return player.points.add(1).pow(0.5)
+           let eff = player.points.add(1).pow(0.5)
+            eff = softcap(eff, new Decimal(250), 0.5) 
+            eff = eff.min(new Decimal(100000))       
+            return eff
     },
     effectDisplay(){ return format(upgradeEffect(this.layer, this.id))+"x" }, // Add formatting to the effect 
   
@@ -74,7 +77,10 @@ buyables: {
     cost: new Decimal(10),
     unlocked(){return hasUpgrade('s',12)},
          effect() {
-        return player[this.layer].points.add(4).pow(0.5)
+            let eff = player.points.add(4).pow(0.5)
+            eff = eff.min(new Decimal(100000))
+            return eff
+   
     },
     effectDisplay() { return format(upgradeEffect(this.layer, this.id))+"x" }, // Add formatting to the effect 
         },
@@ -94,7 +100,7 @@ buyables: {
     title: "Something More",
     description: "Triples shades gain.",
     cost: new Decimal(1000),
-    unlocked(){return hasUpgrade('d',13, 's', 15)}
+    unlocked(){return hasUpgrade('d',13) && hasUpgrade('s',15)}
         },
 },
 }
