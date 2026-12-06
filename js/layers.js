@@ -153,6 +153,7 @@ addLayer("d", {
 
     },
 milestones: { 0: { 
+    unlocked(){return hasUpgrade('d',14)},
     requirementDescription: "200 darkness", 
     effectDescription: "Gain 10% of shadows per second", 
     done() { return player[this.layer].points.gte(200) } 
