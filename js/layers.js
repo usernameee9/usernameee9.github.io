@@ -17,6 +17,7 @@ addLayer("s", {
         mult = new Decimal(1)
         if (hasUpgrade('s',14)) mult = mult.times(3)
         if (hasUpgrade('d',12)) mult = mult.times(2)
+        if (hasUpgrade('s',22)) mult = mult.times(2)
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
@@ -102,6 +103,12 @@ buyables: {
     cost: new Decimal(1000),
     unlocked(){return hasUpgrade('d',13) && hasUpgrade('s',15)}
         },
+     22: {
+        title: "Double it",
+        description: "Doubles your shadows gain",
+        cost: new decimal(10000),
+        unlocked(){return hasUpgrade('s',22)}
+     }
 },
 }
 ),
@@ -144,8 +151,8 @@ addLayer("d", {
     cost: new Decimal(3),
     unlocked(){return hasUpgrade('d',11)},
     },    13: {
-    title: "Another Upgrade",
-    description: "Unlocks another shadow upgrade.",
+    title: "More Upgrades",
+    description: "Unlocks more shadow upgrades.",
     cost: new Decimal(10),
     unlocked(){return hasUpgrade('d',12)},
     },
