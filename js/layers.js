@@ -105,7 +105,7 @@ buyables: {
         },
      22: {
         title: "Double it",
-        description: "Doubles your shadows gain",
+        description: "Doubles your shadows gain.",
         cost: new decimal(10000),
         unlocked(){return hasUpgrade('s',21)}
      },
